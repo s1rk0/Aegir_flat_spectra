@@ -1,10 +1,12 @@
-# Aegir RH Spectra event generator
+# Aegir Xi Spectra event generator
 
 # INTRODUCTION
 
-This plug-in can be used to simulate the two-neutrino double beta decay ($\nu_R\nu_L\beta\beta$) with **one** of the neutrinos being Right-Handed ($\nu_R$) for Se-82 isotope. See [here](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.125.171801) for reference.
+This plug-in can be used to simulate the two-neutrino double beta decay for gA analysis with 4 factors of the Taylo expansion. The spectra are made for Se-82 isotope. See https://journals.aps.org/prc/abstract/10.1103/PhysRevC.97.034315 and https://www.mdpi.com/2218-1997/7/5/147 for references.
 
-The input spectrum (theoretical) was provided by L. Graf. This spectrum can be found in `resources/data/RH_input_data.data` file. The file is a standard `CSV` file with three columns separated by a **single white space**. The three columns represent the kinetic energy of the first electron $T_1$ and the second electron $T_2$, respectively. The last colum represents the differential phase-space factor $\frac{dG}{dT_1dT_2}$. 
+The input spectrum (theoretical) was provided by R.Dvornicky. This spectrum can be found in `resources/data/spectrumGx.data` files, where `X = 0,2,4,22` are the indeces of the phase space factor (as described in the references). Each file is a standard `CSV` file with three columns separated by a **single white space**. The three columns represent the kinetic energy of the first electron $T_1$ and the second electron $T_2$, respectively. The last colum represents the differential phase-space factor $\frac{dG}{dT_1dT_2}$. 
+
+### Disclaimer: Since the data are too big for github, they should be downloaded extra from `/sps/nemo/scratch/mpetro/Projects/PhD/Aegir_generators/Aegir_Xi_spectra`
 
 The provided spectrum uses a 10 keV spacing between the points. This should be enough for SuperNEMO usecase, but may be improved upon request. 
 
@@ -22,7 +24,7 @@ In order to provide the required input for Falaise simulation - the initial mome
 1. Build the library using: `./build.bash`
 2. In the `simu.conf` file that you use for `flsimualte` application, you must specify the path to `lib64`, an example is shown in the `Example_simu.conf` example file in this repository.
 3. In the `generators.conf` file you **must specify the path to the input data and desired k factor!!** An example is shown in the `Example_generators.conf` file.
-4. In the `variant.profile` file you must specify the path to `generators.conf` file and the name of the generator "RH". Again an example is provided in `Example_variant.profile` file.  
+4. In the `variant.profile` file you must specify the path to `generators.conf` file and the name of the generator "Xi". Again an example is provided in `Example_variant.profile` file.  
 5. Use `flsimulate` as usual with the config of `simu.conf`. That's it! :) 
 
-(Optionally the `variant.profile` can be created using the `flsimulate-configure` application. Here, in the **Primary events** tab you must select the `aegir` "value". In the "generators_file" row you need to specify the path to the `generators.conf` file which includes the path to the input data and k factor. In the "selected" row you need to specify the name of the generator "RH".) 
+(Optionally the `variant.profile` can be created using the `flsimulate-configure` application. Here, in the **Primary events** tab you must select the `aegir` "value". In the "generators_file" row you need to specify the path to the `generators.conf` file which includes the path to the input data and xi31, and xi51 parameters. In the "selected" row you need to specify the name of the generator "Xi".) 

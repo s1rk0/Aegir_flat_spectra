@@ -9,7 +9,7 @@
 #include <mygsl/histogram.h>
 
 // This project:
-#include <exaegir/RH_spectra_generator.h>
+#include <exaegir/Xi_spectra_generator.h>
 
 void run1();
 
@@ -43,7 +43,7 @@ void run1()
   }
   
   // The event generator:
-  exaegir::RH_spectra_generator EvGen;
+  exaegir::Xi_spectra_generator EvGen;
   EvGen.set_external_random(prng);
 
   // Initialize the event generator:

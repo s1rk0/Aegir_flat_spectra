@@ -28,8 +28,8 @@ configure_file(exaegir-config.in ${CMAKE_CURRENT_BINARY_DIR}/exaegir-config @ONL
 add_library(exaegir SHARED
   exaegir/version.h
   exaegir/resources.h
-  exaegir/RH_spectra_generator.h
-  exaegir/RH_spectra_generator.cc
+  exaegir/Xi_spectra_generator.h
+  exaegir/Xi_spectra_generator.cc
   ${CMAKE_CURRENT_BINARY_DIR}/exaegir/version.cc
   ${CMAKE_CURRENT_BINARY_DIR}/exaegir/resources.cc
   exaegir/init_fini.cc
