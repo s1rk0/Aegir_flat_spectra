@@ -30,6 +30,8 @@ add_library(exaegir SHARED
   exaegir/resources.h
   exaegir/Xi_spectra_generator.h
   exaegir/Xi_spectra_generator.cc
+  exaegir/flat_spectra_generator.cc
+  exaegir/flat_spectra_generator.h
   ${CMAKE_CURRENT_BINARY_DIR}/exaegir/version.cc
   ${CMAKE_CURRENT_BINARY_DIR}/exaegir/resources.cc
   exaegir/init_fini.cc
